@@ -155,21 +155,21 @@ export const WEDDING_CONFIG = {
   },
 
   /**
-   * Centralized asset registry.
-   * Replace any file in public/images, public/audio, or public/invitation
-   * without editing individual components.
+   * Centralized base-aware asset registry.
+   * Uses import.meta.env.BASE_URL so assets resolve correctly on both
+   * GitHub Pages subpath (/dpkmhn2027/) and custom domain root (/).
    */
   assets: {
-    mdLogoDark: './images/md-logo-dark.png',
-    mdLogoLight: './images/md-logo-light.png',
-    couplePortrait: './images/couple-portrait.jpg',
-    weddingTemple: './images/wedding-temple.jpg',
-    receptionHall: './images/reception-hall.jpg',
+    mdLogoDark: `${import.meta.env.BASE_URL}images/md-logo-dark.png`,
+    mdLogoLight: `${import.meta.env.BASE_URL}images/md-logo-light.png`,
+    couplePortrait: `${import.meta.env.BASE_URL}images/couple-portrait.jpg`,
+    weddingTemple: `${import.meta.env.BASE_URL}images/wedding-temple.jpg`,
+    receptionHall: `${import.meta.env.BASE_URL}images/reception-hall.jpg`,
     /** Drop your licensed MP3/M4A instrumental here to enable background music */
-    backgroundAudio: './audio/wedding-theme.mp3',
+    backgroundAudio: `${import.meta.env.BASE_URL}audio/wedding-theme.mp3`,
     /** High-res static invitation card fallback */
-    invitationCard: './invitation/mohan-deepika-invitation.png',
-    ogImage: './og-image.jpg',
+    invitationCard: `${import.meta.env.BASE_URL}invitation/mohan-deepika-invitation.png`,
+    ogImage: `${import.meta.env.BASE_URL}og-image.jpg`,
   },
 
   seo: {

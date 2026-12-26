@@ -33,6 +33,8 @@ jobs:
         run: npm ci
 
       - name: Type-check and build
+        env:
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/dpkmhn2027/' }}
         run: npm run build
 
       - name: Upload Pages artifact

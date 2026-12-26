@@ -14,7 +14,7 @@ This guide walks through deploying the static React + TypeScript + Vite wedding 
 | Production Branch | `main` |
 | Custom Domain | `dpkmhn2027.in` (`public/CNAME`) |
 | Canonical / OG URL | `https://dpkmhn2027.in/` |
-| Vite `base` | `'/'` (configured in `vite.config.ts`) |
+| Vite `base` | Configurable via `VITE_BASE_PATH` (defaults to `'/dpkmhn2027/'` for GitHub Pages; set repo variable `VITE_BASE_PATH=/` once `dpkmhn2027.in` DNS is active) |
 | Source maps | Disabled (`build.sourcemap: false`) |
 | Robots policy | `noindex, nofollow` (set in `index.html`) |
 | Workflow file | `.github/workflows/deploy.yml` |
