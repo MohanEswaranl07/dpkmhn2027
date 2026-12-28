@@ -6,6 +6,7 @@ import {
   KolamDivider,
   MonogramCrest,
 } from './artwork/WeddingArtwork';
+import { ParticleCanvas } from './ParticleCanvas';
 
 interface CoupleRevealProps {
   t: Translations;
@@ -22,6 +23,7 @@ export function CoupleReveal({ t, lang }: CoupleRevealProps) {
       className="reveal-section silk-sheen"
       aria-label={t.nav.sections.couple}
     >
+      <ParticleCanvas mode="hearts" active />
       <div className="reveal-glow" aria-hidden="true" />
       <JasmineSpray className="reveal-jasmine-top-left" />
       <JasmineSpray className="reveal-jasmine-bottom-right" />
@@ -34,7 +36,7 @@ export function CoupleReveal({ t, lang }: CoupleRevealProps) {
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <MonogramCrest size={196} variant="ivory" />
+            <MonogramCrest size={75} variant="ivory" />
           </motion.div>
 
           <motion.p

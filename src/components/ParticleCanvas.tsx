@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
-type ParticleMode = 'petals-gold' | 'fireworks' | 'confetti';
+type ParticleMode = 'petals-gold' | 'fireworks' | 'confetti' | 'hearts';
 
 interface ParticleCanvasProps {
   mode: ParticleMode;
@@ -49,9 +49,24 @@ interface ConfettiPiece {
   alpha: number;
 }
 
+interface FloatingHeart {
+  x: number;
+  y: number;
+  vy: number;
+  size: number;
+  swayAmp: number;
+  swaySpeed: number;
+  swayOffset: number;
+  alpha: number;
+  color: string;
+  outline: boolean;
+  rot: number;
+}
+
 const PETAL_COLORS = ['#FFFDFA', '#F7D9CD', '#E9BEA3', '#D6ECE6', '#C88A6B'];
 const FIREWORK_COLORS = ['#FFF9F1', '#F5D0B5', '#E9BEA3', '#7BC4BC'];
 const CONFETTI_COLORS = ['#0E4D52', '#C88A6B', '#F7D9CD', '#2E6F67', '#E9BEA3'];
+const HEART_COLORS = ['#E4B2A0', '#D99487', '#E9BEA3', '#C88A6B', '#F2CFC3'];
 
 /**
  * Lightweight DPR-aware HTML5 canvas particle engine.
@@ -170,6 +185,35 @@ export function ParticleCanvas({
       }
     }
 
+    // Mode 4: Romantic floating hearts rising gently in the couple section
+    const hearts: FloatingHeart[] = [];
+    if (mode === 'hearts') {
+      const count = width < 640 ? 18 : 28;
+      for (let i = 0; i < count; i++) {
+        hearts.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vy: 0.28 + Math.random() * 0.42,
+          size: 7 + Math.random() * 11,
+          swayAmp: 12 + Math.random() * 18,
+          swaySpeed: 0.65 + Math.random() * 0.75,
+          swayOffset: Math.random() * Math.PI * 2,
+          alpha: 0.16 + Math.random() * 0.28,
+          color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)],
+          outline: i % 3 === 0,
+          rot: (Math.random() - 0.5) * 0.35,
+        });
+      }
+    }
+
+    const drawHeart = (c: CanvasRenderingContext2D, r: number) => {
+      c.beginPath();
+      c.moveTo(0, r * 0.45);
+      c.bezierCurveTo(-r, -r * 0.12, -r * 0.66, -r * 0.96, 0, -r * 0.36);
+      c.bezierCurveTo(r * 0.66, -r * 0.96, r, -r * 0.12, 0, r * 0.45);
+      c.closePath();
+    };
+
     const startTime = performance.now();
 
     const frame = (now: number) => {
@@ -254,6 +298,36 @@ export function ParticleCanvas({
           if (confetti.length === 0) {
             ctx.clearRect(0, 0, width, height);
             return;
+          }
+        } else if (mode === 'hearts') {
+          const t = (now - startTime) * 0.001;
+          for (const h of hearts) {
+            h.y -= h.vy;
+            if (h.y < -h.size * 2) {
+              h.y = height + h.size * 2;
+              h.x = Math.random() * width;
+            }
+            const drawX = h.x + Math.sin(t * h.swaySpeed + h.swayOffset) * h.swayAmp;
+            const pulse = 1 + Math.sin(t * 1.4 + h.swayOffset) * 0.06;
+
+            // Gently fade near top and bottom edges
+            const edgeFade = Math.min(1, Math.min(h.y / 80, (height - h.y) / 80));
+
+            ctx.save();
+            ctx.globalAlpha = h.alpha * Math.max(0, edgeFade);
+            ctx.translate(drawX, h.y);
+            ctx.rotate(h.rot + Math.sin(t * 0.8 + h.swayOffset) * 0.08);
+            ctx.scale(pulse, pulse);
+            drawHeart(ctx, h.size);
+            if (h.outline) {
+              ctx.strokeStyle = h.color;
+              ctx.lineWidth = 1.3;
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = h.color;
+              ctx.fill();
+            }
+            ctx.restore();
           }
         }
       }
