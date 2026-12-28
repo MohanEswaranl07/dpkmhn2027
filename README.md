@@ -39,9 +39,9 @@ All wedding details and asset paths live in a single file:
 ## Personalized Guest URL Examples
 
 ```text
-https://dpkmhn2027.in/?guest=Karthik
-https://dpkmhn2027.in/?guest=Priya%20%26%20Family
-https://dpkmhn2027.in/?guest=%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AF%8D
+https://dpkwedsmhn18-02-27.online/?guest=Karthik
+https://dpkwedsmhn18-02-27.online/?guest=Priya%20%26%20Family
+https://dpkwedsmhn18-02-27.online/?guest=%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AF%8D
 ```
 
 Guest names are sanitized and rendered strictly as plain text with zero backend storage or third-party tracking.
@@ -59,7 +59,7 @@ To add optional custom production assets:
 
 ## Deployment
 
-The site is configured for **GitHub Pages + GitHub Actions** with custom domain `https://dpkmhn2027.in` and repository `https://github.com/MohanEswaranl07/dpkmhn2027` (`base: '/'`). See [DEPLOYMENT.md](DEPLOYMENT.md) for the complete step-by-step setup, DNS records, HTTPS enforcement, and rollback guide.
+The site is configured for **GitHub Pages + GitHub Actions** with custom domain `https://dpkwedsmhn18-02-27.online` and repository `https://github.com/MohanEswaranl07/dpkmhn2027` (`base: '/'`). See [DEPLOYMENT.md](DEPLOYMENT.md) for the complete step-by-step setup, DNS records, HTTPS enforcement, and rollback guide.
 
 ## Testing Checklist
 

@@ -37,7 +37,7 @@ export interface WeddingEventConfig {
 
 export const WEDDING_CONFIG = {
   monogram: 'MD',
-  siteUrl: 'https://dpkmhn2027.in',
+  siteUrl: 'https://dpkwedsmhn18-02-27.online',
   repositoryUrl: 'https://github.com/MohanEswaranl07/dpkmhn2027',
   timezone: 'Asia/Kolkata',
   timezoneOffset: '+05:30',
@@ -156,8 +156,8 @@ export const WEDDING_CONFIG = {
 
   /**
    * Centralized base-aware asset registry.
-   * Uses import.meta.env.BASE_URL so assets resolve correctly on both
-   * GitHub Pages subpath (/dpkmhn2027/) and custom domain root (/).
+   * Uses import.meta.env.BASE_URL so assets resolve cleanly on the custom domain root (/)
+   * as well as any subpath build when VITE_BASE_PATH is overridden.
    */
   assets: {
     mdLogoDark: `${import.meta.env.BASE_URL}images/md-logo-dark.png`,

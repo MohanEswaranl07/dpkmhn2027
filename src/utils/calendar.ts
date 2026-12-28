@@ -34,7 +34,7 @@ function buildVEventBlock(event: WeddingEventConfig, lang: 'en' | 'ta', dtStamp:
     `${event.calendarDescription[lang]}\n\nGoogle Maps: ${event.mapsUrl}`,
   );
   const location = escapeIcsText(event.fullAddress);
-  const uid = `mohan-deepika-${event.id}-20270218@dpkmhn2027.in`;
+  const uid = `mohan-deepika-${event.id}-20270218@dpkwedsmhn18-02-27.online`;
 
   return [
     'BEGIN:VEVENT',

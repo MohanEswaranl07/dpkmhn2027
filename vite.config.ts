@@ -2,14 +2,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * Defaults to "/dpkmhn2027/" for GitHub Pages project URL hosting
- * (https://mohaneswaranl07.github.io/dpkmhn2027/).
- *
- * When the custom domain dpkmhn2027.in is active, set VITE_BASE_PATH="/"
- * in GitHub Actions (Settings -> Secrets and variables -> Actions -> Variables)
- * or pass VITE_BASE_PATH=/ locally to build for root-domain hosting.
+ * Defaults to "/" for custom domain hosting (https://dpkwedsmhn18-02-27.online).
+ * To build for the GitHub Pages subpath instead, pass VITE_BASE_PATH="/dpkmhn2027/".
  */
-const base = process.env.VITE_BASE_PATH || '/dpkmhn2027/';
+const base = process.env.VITE_BASE_PATH || '/';
 
 export default defineConfig({
   plugins: [react()],

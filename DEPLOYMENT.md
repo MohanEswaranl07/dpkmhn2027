@@ -1,6 +1,6 @@
 # Deployment Guide — Mohan & Deepika Wedding Invitation
 
-This guide walks through deploying the static React + TypeScript + Vite wedding invitation to **GitHub Pages** using **GitHub Actions** and the custom domain **`dpkmhn2027.in`**.
+This guide covers deploying the static React + TypeScript + Vite wedding invitation to **GitHub Pages** using **GitHub Actions** and the custom domain **`https://dpkwedsmhn18-02-27.online`**.
 
 ---
 
@@ -12,60 +12,37 @@ This guide walks through deploying the static React + TypeScript + Vite wedding 
 | GitHub Username | `MohanEswaranl07` |
 | Repository Name | `dpkmhn2027` |
 | Production Branch | `main` |
-| Custom Domain | `dpkmhn2027.in` (`public/CNAME`) |
-| Canonical / OG URL | `https://dpkmhn2027.in/` |
-| Vite `base` | Configurable via `VITE_BASE_PATH` (defaults to `'/dpkmhn2027/'` for GitHub Pages; set repo variable `VITE_BASE_PATH=/` once `dpkmhn2027.in` DNS is active) |
+| Custom Domain | `dpkwedsmhn18-02-27.online` (`public/CNAME`) |
+| Canonical / OG URL | `https://dpkwedsmhn18-02-27.online/` |
+| Vite `base` | `'/'` (defaults to `'/'`; override via repo variable `VITE_BASE_PATH` if needed) |
 | Source maps | Disabled (`build.sourcemap: false`) |
 | Robots policy | `noindex, nofollow` (set in `index.html`) |
 | Workflow file | `.github/workflows/deploy.yml` |
 | Node.js version (CI) | `22` |
 | Publish source | **GitHub Actions** |
 
----
-
-## 2. One-Time GitHub Repository Setup
-
-> Do **not** push code or create a public repository until you have reviewed all files and confirmed there are no private secrets, tokens, or personal data you wish to keep private.
-
-1. Confirm your repository **`https://github.com/MohanEswaranl07/dpkmhn2027`** exists and is empty (do **not** initialize with README, `.gitignore`, or license).
-2. Initialize Git locally and push to `main`:
-
-```powershell
-git init -b main
-git add .
-git status
-git commit -m "Prepare Mohan & Deepika wedding invitation for GitHub Pages"
-git remote add origin https://github.com/MohanEswaranl07/dpkmhn2027.git
-git push -u origin main
-```
+> **Important**: If you previously set a GitHub Actions variable named `VITE_BASE_PATH` to `/dpkmhn2027/`, remove it or update it to `/` under **Settings → Secrets and variables → Actions → Variables**.
 
 ---
 
-## 3. Configure GitHub Pages Publishing Source
+## 2. Verify Domain Ownership First (TXT Record)
 
-1. Open `https://github.com/MohanEswaranl07/dpkmhn2027/settings/pages`.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Wait for the **Deploy Wedding Invitation to GitHub Pages** workflow in the **Actions** tab to complete with a green checkmark.
+Prevent domain takeover by verifying your domain in your GitHub account **before** pointing DNS records to GitHub:
 
----
-
-## 4. Verify Domain Ownership (TXT Record) Before Pointing DNS
-
-Prevent domain takeover by verifying your domain in your GitHub account **before** configuring DNS records for GitHub Pages:
-
-1. Go to **GitHub profile picture → Settings → Pages** (account-level, not repo-level).
-2. Click **Add a domain** and enter **`dpkmhn2027.in`**.
-3. GitHub will generate a verification **TXT** record (hostname `_github-pages-challenge-MohanEswaranl07.dpkmhn2027.in` and a unique value).
+1. Go to **GitHub profile picture → Settings → Pages** (account-level).
+2. Click **Add a domain** and enter **`dpkwedsmhn18-02-27.online`**.
+3. GitHub will generate a verification **TXT** record (hostname `_github-pages-challenge-MohanEswaranl07.dpkwedsmhn18-02-27.online` and a unique value).
 4. Add that exact **TXT** record in your domain registrar's DNS panel. **Do not delete unrelated DNS records** (such as MX/email records).
 5. Return to GitHub and click **Verify** once propagated.
 
 ---
 
-## 5. Add Custom Domain & Configure DNS Records
+## 3. Configure Custom Domain & DNS Records
 
-1. In `https://github.com/MohanEswaranl07/dpkmhn2027/settings/pages` under **Custom domain**, enter **`dpkmhn2027.in`** and click **Save**.
-   - `public/CNAME` is already included in the repository containing `dpkmhn2027.in`.
-2. In your domain registrar's DNS management panel, add these records (**keep all unrelated records untouched**):
+1. Open `https://github.com/MohanEswaranl07/dpkmhn2027/settings/pages`.
+2. Confirm **Source** is set to **GitHub Actions**.
+3. Under **Custom domain**, enter **`dpkwedsmhn18-02-27.online`** and click **Save** (`public/CNAME` is already included in the repository).
+4. At your domain registrar, add these DNS records (**keep unrelated records untouched**):
 
 ### Apex Domain (`@`) — 4 `A` Records
 
@@ -82,38 +59,37 @@ Prevent domain takeover by verifying your domain in your GitHub account **before
 | --- | --- | --- | --- |
 | `CNAME` | `www` | `mohaneswaranl07.github.io` | Auto / 3600 |
 
-*(Optional: you may leave out IPv6 `AAAA` records or add GitHub's official `2606:50c0:8000::153` through `8003::153` if your DNS provider uses them.)*
+*(Note: remove any conflicting old registrar parking/redirect `A` or `CNAME` record on `@` or `www` if present, while keeping MX/TXT/email records intact.)*
 
 ---
 
-## 6. Verify DNS Propagation & Enforce HTTPS
+## 4. Verify DNS Propagation & Enforce HTTPS
 
 1. Check propagation from PowerShell:
 
 ```powershell
-nslookup dpkmhn2027.in
-nslookup -type=CNAME www.dpkmhn2027.in
+nslookup dpkwedsmhn18-02-27.online
+nslookup -type=CNAME www.dpkwedsmhn18-02-27.online
 ```
 
-2. Once GitHub shows **DNS check successful** under **Settings → Pages**, wait for the TLS certificate to provision (usually 5–30 minutes).
-3. Check the **Enforce HTTPS** checkbox in **Settings → Pages**.
+2. Wait until GitHub **Settings → Pages** shows **DNS check successful** and finishes provisioning the free Let's Encrypt TLS certificate (typically 5–30 minutes).
+3. Check the **Enforce HTTPS** checkbox.
 
 ---
 
-## 7. Verify Live Site & Personalized WhatsApp Links
+## 5. Verify Live Site & Personalized WhatsApp Links
 
 Test these URLs on mobile Chrome, iOS Safari, and WhatsApp:
 
-- Main invitation: `https://dpkmhn2027.in/`
-- English personalized link: `https://dpkmhn2027.in/?guest=Karthik`
-- Tamil personalized link: `https://dpkmhn2027.in/?guest=%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AF%8D`
-- OG preview image: `https://dpkmhn2027.in/og-image.jpg`
+- Main invitation: `https://dpkwedsmhn18-02-27.online/`
+- English personalized link: `https://dpkwedsmhn18-02-27.online/?guest=Karthik`
+- Tamil personalized link: `https://dpkwedsmhn18-02-27.online/?guest=%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AF%8D`
+- OG preview image: `https://dpkwedsmhn18-02-27.online/og-image.jpg`
+- Background music: `https://dpkwedsmhn18-02-27.online/audio/wedding-theme.mp3`
 
 ---
 
-## 8. Future Updates
-
-After editing wedding details, images, audio (`public/audio/wedding-theme.mp3`), or copy:
+## 6. Future Updates
 
 ```powershell
 npm run build
@@ -122,25 +98,22 @@ git commit -m "Describe your update"
 git push origin main
 ```
 
-GitHub Actions automatically builds and redeploys within ~1 minute. You can also trigger a manual redeploy anytime from **GitHub → Actions → Deploy Wedding Invitation to GitHub Pages → Run workflow**.
+GitHub Actions automatically builds and redeploys within ~1 minute. You can also trigger a manual run from **Actions → Deploy Wedding Invitation to GitHub Pages → Run workflow**.
 
 ---
 
-## 9. Troubleshooting
+## 7. Troubleshooting
 
 | Issue | Resolution |
 | --- | --- |
-| Build fails on `npm ci` | Make sure `package-lock.json` is committed and matches `package.json`. Run `npm install` locally, commit `package-lock.json`, and push again. |
-| Custom domain shows 404 or wrong path | Confirm `base: '/'` in `vite.config.ts` and that `dist/index.html` references `/assets/...`. |
-| **Enforce HTTPS** is greyed out | Wait 15–60 minutes after DNS check succeeds so GitHub can issue the Let's Encrypt certificate. Ensure no conflicting `A`/`CNAME` records exist. |
-| WhatsApp shows old preview image | WhatsApp caches link previews aggressively. Append a query param when testing (e.g. `?v=2`) or confirm `og:image` returns `200 image/jpeg` over HTTPS. |
-| Missing background music | Drop a licensed MP3 at `public/audio/wedding-theme.mp3`, rebuild, and push. |
+| Custom domain shows blank page | Verify `VITE_BASE_PATH` is unset or set to `/` in GitHub Actions repository variables, then re-run the workflow. |
+| **Enforce HTTPS** is greyed out | Wait 15–60 minutes after DNS check succeeds so GitHub issues the TLS certificate. Confirm there are no conflicting parking `A`/`CNAME` records. |
+| WhatsApp shows old preview | WhatsApp caches previews aggressively. Test with a query parameter (e.g. `?v=2`) and verify `https://dpkwedsmhn18-02-27.online/og-image.jpg` returns HTTP `200 image/jpeg`. |
+| Build fails on `npm ci` | Confirm `package-lock.json` is committed and synced with `package.json`. |
 
 ---
 
-## 10. Rollback Procedure
-
-To revert to a previous working version without force-pushing:
+## 8. Rollback Procedure
 
 ```powershell
 git log --oneline -n 10
@@ -148,4 +121,4 @@ git revert <BAD_COMMIT_SHA>
 git push origin main
 ```
 
-GitHub Actions will immediately build and deploy the reverted state. Alternatively, go to **GitHub → Actions**, open a previous successful workflow run, and choose **Re-run all jobs**.
+Or re-run a previous green workflow from **GitHub → Actions**.
