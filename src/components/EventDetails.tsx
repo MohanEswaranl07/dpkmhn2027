@@ -1,7 +1,9 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { CalendarPlus, MapPin } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
 import type { Translations } from '../locales/en';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { downloadEventIcs } from '../utils/calendar';
 import { getEventStatus } from '../utils/time';
 import {
@@ -19,6 +21,10 @@ interface EventDetailsProps {
 export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
   const ceremony = WEDDING_CONFIG.events.ceremony;
   const reception = WEDDING_CONFIG.events.reception;
+  const ceremonyRef = useRef<HTMLElement | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const isCeremonyInView = useInView(ceremonyRef, { once: true, amount: 0.35 });
+  const lampsLit = reducedMotion || isCeremonyInView;
 
   const ceremonyStatus = getEventStatus(ceremony, nowMs);
   const receptionStatus = getEventStatus(reception, nowMs);
@@ -46,7 +52,11 @@ export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
       </div>
 
       {/* Distinct Design 1: Sacred Temple Sanctuary (Peacock Teal + Temple Art + Brass Lamps) */}
-      <article className="ceremony-band teal-silk" aria-labelledby="ceremony-title">
+      <article
+        ref={ceremonyRef}
+        className={`ceremony-band teal-silk${lampsLit ? ' is-divine-lit' : ''}`}
+        aria-labelledby="ceremony-title"
+      >
         <img
           src={WEDDING_CONFIG.assets.weddingTemple}
           alt=""
@@ -55,6 +65,7 @@ export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
           aria-hidden="true"
         />
         <div className="ceremony-temple-scrim" aria-hidden="true" />
+        <div className="ceremony-divine-glow" aria-hidden="true" />
 
         <div className="section-inner">
           <motion.div
@@ -64,12 +75,12 @@ export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="ceremony-lamps-stage">
-              <KuthuvilakkuLamp className="ceremony-lamp" />
+            <div className="ceremony-center-col">
+              <div className="ceremony-diya-wrap">
+                <KuthuvilakkuLamp className="ceremony-diya" lit={lampsLit} />
+              </div>
 
-              <div>
-                <KuthuvilakkuLamp className="ceremony-lamp-mobile" />
-
+              {ceremonyStatus !== 'upcoming' && (
                 <span
                   className={`event-status-badge status-${ceremonyStatus}-dark`}
                   aria-live="polite"
@@ -77,56 +88,54 @@ export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
                   <span className="status-dot" aria-hidden="true" />
                   <span>{statusLabel[ceremonyStatus]}</span>
                 </span>
+              )}
 
-                <p
-                  className="eyebrow"
-                  style={{ color: 'var(--rosegold-light)', marginTop: '1.1rem' }}
-                >
-                  {t.events.ceremony.tag}
-                </p>
+              <p
+                className="eyebrow"
+                style={{ color: 'var(--rosegold-light)', marginTop: '0.2rem' }}
+              >
+                {t.events.ceremony.tag}
+              </p>
 
-                <h3 id="ceremony-title" className="event-title-dark">
-                  {t.events.ceremony.title}
-                </h3>
+              <h3 id="ceremony-title" className="event-title-dark">
+                {t.events.ceremony.title}
+              </h3>
 
-                <p style={{ margin: '0.2rem 0 0', color: 'rgba(255,249,241,0.9)', fontSize: '0.96rem' }}>
-                  {ceremony.dayDisplay[lang]}, {ceremony.dateDisplay[lang]}
-                </p>
+              <p style={{ margin: '0.2rem 0 0', color: 'rgba(255,249,241,0.9)', fontSize: '0.96rem' }}>
+                {ceremony.dayDisplay[lang]}, {ceremony.dateDisplay[lang]}
+              </p>
 
-                <p className="event-timing-dark">{ceremony.timeDisplay[lang]}</p>
+              <p className="event-timing-dark">{ceremony.timeDisplay[lang]}</p>
 
-                <div style={{ maxWidth: 210, margin: '0 auto 1.35rem' }}>
-                  <KolamDivider color="#E9BEA3" />
-                </div>
-
-                <p className="event-meta-label-dark">{t.events.ceremony.venueLabel}</p>
-                <p className="event-venue-dark">{ceremony.venueName[lang]}</p>
-                <p className="event-address-dark">
-                  {ceremony.addressLines[lang].join(', ')}
-                </p>
-
-                <div className="event-actions-row">
-                  <a
-                    href={ceremony.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-gold"
-                  >
-                    <MapPin size={16} aria-hidden="true" />
-                    <span>{t.events.getDirections}</span>
-                  </a>
-                  <button
-                    type="button"
-                    className="btn-outline-light"
-                    onClick={() => downloadEventIcs(ceremony, lang)}
-                  >
-                    <CalendarPlus size={16} aria-hidden="true" />
-                    <span>{t.events.addToCalendar}</span>
-                  </button>
-                </div>
+              <div style={{ maxWidth: 210, margin: '0 auto 1.35rem' }}>
+                <KolamDivider color="#E9BEA3" />
               </div>
 
-              <KuthuvilakkuLamp className="ceremony-lamp" />
+              <p className="event-meta-label-dark">{t.events.ceremony.venueLabel}</p>
+              <p className="event-venue-dark">{ceremony.venueName[lang]}</p>
+              <p className="event-address-dark">
+                {ceremony.addressLines[lang].join(', ')}
+              </p>
+
+              <div className="event-actions-row">
+                <a
+                  href={ceremony.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold"
+                >
+                  <MapPin size={16} aria-hidden="true" />
+                  <span>{t.events.getDirections}</span>
+                </a>
+                <button
+                  type="button"
+                  className="btn-outline-light"
+                  onClick={() => downloadEventIcs(ceremony, lang)}
+                >
+                  <CalendarPlus size={16} aria-hidden="true" />
+                  <span>{t.events.addToCalendar}</span>
+                </button>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -153,13 +162,15 @@ export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span
-              className={`event-status-badge status-${receptionStatus}-light`}
-              aria-live="polite"
-            >
-              <span className="status-dot" aria-hidden="true" />
-              <span>{statusLabel[receptionStatus]}</span>
-            </span>
+            {receptionStatus !== 'upcoming' && (
+              <span
+                className={`event-status-badge status-${receptionStatus}-light`}
+                aria-live="polite"
+              >
+                <span className="status-dot" aria-hidden="true" />
+                <span>{statusLabel[receptionStatus]}</span>
+              </span>
+            )}
 
             <p className="eyebrow" style={{ marginTop: '1rem' }}>
               {t.events.reception.tag}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { WEDDING_CONFIG } from '../../config/wedding';
 
 interface ArtworkProps {
@@ -325,95 +325,95 @@ export function JasmineSpray({
 }
 
 /**
- * Traditional South Indian Antique Brass Kuthuvilakku Lamp with animated warm glow
+ * Minimal, luxury South Indian golden Lotus Diya (Vilakku) emblem
+ * with unique per-instance gradient IDs and divine scroll-triggered ignition.
  */
-export function KuthuvilakkuLamp({ className = '', style }: ArtworkProps) {
+export function KuthuvilakkuLamp({
+  className = '',
+  style,
+  lit = true,
+}: ArtworkProps & { lit?: boolean }) {
+  const uid = useId().replace(/:/g, '');
+  const goldId = `md-diya-gold-${uid}`;
+  const haloId = `md-diya-halo-${uid}`;
+  const flameId = `md-diya-flame-${uid}`;
+
   return (
     <svg
-      viewBox="0 0 140 280"
+      viewBox="0 0 140 96"
       fill="none"
-      className={className}
+      className={`kuthu-lamp-svg ${lit ? 'is-lit' : 'is-unlit'} ${className}`}
       style={style}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="md-brass" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#6E5225" />
-          <stop offset="28%" stopColor="#D7B776" />
-          <stop offset="52%" stopColor="#F0D89F" />
-          <stop offset="76%" stopColor="#A68243" />
-          <stop offset="100%" stopColor="#5D441E" />
+        <linearGradient id={goldId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F5DBA0" />
+          <stop offset="50%" stopColor="#C99A54" />
+          <stop offset="100%" stopColor="#946A2C" />
         </linearGradient>
-        <radialGradient id="md-flame-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FFE9A8" stopOpacity="0.82" />
-          <stop offset="40%" stopColor="#E6B25E" stopOpacity="0.32" />
+        <radialGradient id={haloId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FFECA8" stopOpacity="0.92" />
+          <stop offset="42%" stopColor="#E6B25E" stopOpacity="0.34" />
           <stop offset="100%" stopColor="#E6B25E" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="md-flame-core" x1="50%" y1="0%" x2="50%" y2="100%">
-          <stop offset="0%" stopColor="#FFFDF2" />
-          <stop offset="50%" stopColor="#FFD26A" />
-          <stop offset="100%" stopColor="#C97324" />
+        <linearGradient id={flameId} x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stopColor="#FFFDF5" />
+          <stop offset="48%" stopColor="#FFD26B" />
+          <stop offset="100%" stopColor="#C87020" />
         </linearGradient>
       </defs>
 
-      {/* Ambient warm flame halo */}
-      <circle cx="70" cy="48" r="46" fill="url(#md-flame-halo)" className="kuthu-halo" />
+      {/* Soft divine radial halo behind flame */}
+      <circle cx="70" cy="36" r="34" fill={`url(#${haloId})`} className="kuthu-halo" />
 
-      {/* Living flame */}
+      {/* Living glowing flame */}
       <g className="kuthu-flame">
         <path
-          d="M70 16 C78 34, 82 47, 70 60 C58 47, 62 34, 70 16 Z"
-          fill="url(#md-flame-core)"
+          d="M70 10 C78 24, 81 36, 70 46 C59 36, 62 24, 70 10 Z"
+          fill={`url(#${flameId})`}
         />
         <path
-          d="M70 29 C74 39, 76 46, 70 54 C64 46, 66 39, 70 29 Z"
-          fill="#FFFDF5"
-          opacity="0.92"
+          d="M70 21 C74 29, 75 35, 70 41 C65 35, 66 29, 70 21 Z"
+          fill="#FFFDF6"
+          opacity="0.95"
         />
       </g>
 
-      {/* Top kalasam finial */}
-      <path d="M64 74 C64 66, 76 66, 76 74 L73 84 H67 Z" fill="url(#md-brass)" />
-      <circle cx="70" cy="67" r="4" fill="url(#md-brass)" />
-
-      {/* Five-wick oil bowl (agal) */}
+      {/* Delicate golden lotus petals hugging the diya */}
       <path
-        d="M30 88 C42 98, 98 98, 110 88 C105 106, 90 112, 70 112 C50 112, 35 106, 30 88 Z"
-        fill="url(#md-brass)"
+        d="M70 78 C54 78, 38 70, 32 58 C46 58, 58 63, 70 72 C82 63, 94 58, 108 58 C102 70, 86 78, 70 78 Z"
+        stroke={`url(#${goldId})`}
+        strokeWidth="1.2"
+        fill={`url(#${goldId})`}
+        fillOpacity="0.18"
       />
-      <ellipse cx="70" cy="88" rx="40" ry="6.5" fill="#9A763B" stroke="#E5C88B" strokeWidth="1" />
-      <ellipse cx="70" cy="88" rx="30" ry="3.5" fill="#5A3F1A" />
-      {/* Secondary tiny edge flames */}
-      <path d="M40 82 C42 75, 44 79, 41 85 C39 84, 39 83, 40 82 Z" fill="#FFD575" opacity="0.88" className="kuthu-flame-side" />
-      <path d="M100 82 C102 75, 104 79, 101 85 C99 84, 99 83, 100 82 Z" fill="#FFD575" opacity="0.88" className="kuthu-flame-side" />
 
-      {/* Sculpted stem (thandhu) */}
+      {/* Sleek curved brass diya bowl */}
       <path
-        d="M62 112 H78 L75 130 H65 Z"
-        fill="url(#md-brass)"
+        d="M36 53 C46 49, 94 49, 104 53 C98 70, 86 78, 70 78 C54 78, 42 70, 36 53 Z"
+        fill={`url(#${goldId})`}
       />
-      <ellipse cx="70" cy="134" rx="13" ry="5" fill="url(#md-brass)" />
-      <rect x="65" y="138" width="10" height="36" rx="2" fill="url(#md-brass)" />
-      <ellipse cx="70" cy="156" rx="11" ry="4" fill="url(#md-brass)" />
-      <ellipse cx="70" cy="178" rx="16" ry="5.5" fill="url(#md-brass)" />
-      <rect x="64" y="182" width="12" height="42" rx="2" fill="url(#md-brass)" />
-      <ellipse cx="70" cy="204" rx="12" ry="4.2" fill="url(#md-brass)" />
+      <ellipse
+        cx="70"
+        cy="52.5"
+        rx="34"
+        ry="5.2"
+        fill="#A67C3A"
+        stroke="#F6DDA4"
+        strokeWidth="1.1"
+      />
+      <ellipse cx="70" cy="52.5" rx="22" ry="2.6" fill="#5B3F16" />
 
-      {/* Flared lotus pedestal base */}
+      {/* Minimal pedestal underline flourish */}
       <path
-        d="M52 224 H88 C94 236, 106 248, 114 256 H26 C34 248, 46 236, 52 224 Z"
-        fill="url(#md-brass)"
+        d="M46 84 H94"
+        stroke="#E9BEA3"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.82"
       />
-      <rect x="20" y="256" width="100" height="9" rx="4" fill="url(#md-brass)" />
-      {/* Jasmine garland ring around pedestal */}
-      <g fill="#FFF8EE" stroke="#E2CEB0" strokeWidth="0.4">
-        <circle cx="48" cy="244" r="4" />
-        <circle cx="56" cy="248" r="4.3" />
-        <circle cx="65" cy="250" r="4.5" />
-        <circle cx="75" cy="250" r="4.5" />
-        <circle cx="84" cy="248" r="4.3" />
-        <circle cx="92" cy="244" r="4" />
-      </g>
+      <circle cx="70" cy="84" r="2.2" fill="#F5DBA0" />
     </svg>
   );
 }

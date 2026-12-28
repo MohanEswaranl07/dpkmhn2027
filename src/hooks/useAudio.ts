@@ -77,7 +77,7 @@ export function useAudio() {
     const audio = new Audio();
     audio.src = WEDDING_CONFIG.assets.backgroundAudio;
     audio.loop = true;
-    audio.preload = 'none';
+    audio.preload = 'metadata';
     audio.volume = 0;
 
     const handleError = () => {
@@ -191,7 +191,20 @@ export function useAudio() {
       });
     } else {
       audio.muted = false;
-      if (isPlaying) fadeTo(audio, TARGET_VOLUME);
+      if (audio.paused) {
+        audio.volume = 0;
+        audio
+          .play()
+          .then(() => {
+            fadeTo(audio, TARGET_VOLUME);
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            setIsPlaying(false);
+          });
+      } else {
+        fadeTo(audio, TARGET_VOLUME);
+      }
     }
   }, [fadeTo, isAvailable, isPlaying, pref]);
 
