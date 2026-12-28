@@ -15,8 +15,6 @@ interface CoupleRevealProps {
 export function CoupleReveal({ t, lang }: CoupleRevealProps) {
   const groom = lang === 'ta' ? WEDDING_CONFIG.couple.groomTamil : WEDDING_CONFIG.couple.groomFirst;
   const bride = lang === 'ta' ? WEDDING_CONFIG.couple.brideTamil : WEDDING_CONFIG.couple.brideFirst;
-  const dateDisplay =
-    lang === 'ta' ? WEDDING_CONFIG.weddingDate.displayTa : WEDDING_CONFIG.weddingDate.displayEn;
 
   return (
     <section
@@ -113,17 +111,6 @@ export function CoupleReveal({ t, lang }: CoupleRevealProps) {
           <div style={{ width: 'min(260px, 70vw)', margin: '0.85rem auto 0' }}>
             <KolamDivider />
           </div>
-
-          <motion.div
-            className="save-date-ribbon"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.75, delay: 0.48 }}
-          >
-            <span className="save-date-value">{dateDisplay}</span>
-            <span className="save-date-label">{t.reveal.saveTheDate}</span>
-          </motion.div>
         </div>
       </div>
     </section>

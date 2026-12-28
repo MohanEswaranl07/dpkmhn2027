@@ -59,12 +59,6 @@ export function EnvelopeIntro({
     }, 2050);
   };
 
-  const handleSkip = () => {
-    onUserInteract();
-    setStage('done');
-    onOpenComplete();
-  };
-
   const isFlapOpen = stage === 'opening' || stage === 'flash' || stage === 'done';
   const isSealBroken = stage !== 'sealed';
 
@@ -93,14 +87,6 @@ export function EnvelopeIntro({
 
           {/* Celebratory confetti burst the instant the seal breaks */}
           <ParticleCanvas mode="confetti" active={visible && burstKey > 0} burstKey={burstKey} />
-
-          <button
-            type="button"
-            className="envelope-skip-btn"
-            onClick={handleSkip}
-          >
-            {t.envelope.skipIntro}
-          </button>
 
           <div className="envelope-stage">
             <motion.p

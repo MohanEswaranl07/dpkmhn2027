@@ -138,7 +138,7 @@ export function GuestWelcome({
             </p>
           </motion.div>
 
-          {/* Quick Jump Editorial Actions */}
+          {/* Quick Jump Editorial Action */}
           <motion.div
             className="welcome-hero-ctas"
             initial={{ opacity: 0, y: 12 }}
@@ -148,9 +148,6 @@ export function GuestWelcome({
             <a href="#events" className="btn-primary">
               <CalendarHeart size={16} aria-hidden="true" />
               <span>{t.events.heading}</span>
-            </a>
-            <a href="#countdown" className="btn-outline">
-              <span>{t.reveal.saveTheDate}</span>
             </a>
           </motion.div>
 

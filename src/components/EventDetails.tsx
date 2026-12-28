@@ -38,9 +38,8 @@ export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
       {/* Editorial Section Heading */}
       <div className="events-intro paper-texture">
         <div className="section-inner">
-          <p className="eyebrow">{t.events.eyebrow}</p>
           <h2 className="section-heading">{t.events.heading}</h2>
-          <div style={{ maxWidth: 240, margin: '1.1rem auto 0' }}>
+          <div style={{ maxWidth: 240, margin: '0.9rem auto 0' }}>
             <KolamDivider />
           </div>
         </div>
@@ -148,91 +147,90 @@ export function EventDetails({ nowMs, t, lang }: EventDetailsProps) {
 
         <div className="section-inner">
           <motion.div
-            className="reception-editorial-grid"
+            className="reception-centered"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="reception-date-col">
-              <span
-                className={`event-status-badge status-${receptionStatus}-light`}
-                aria-live="polite"
-              >
-                <span className="status-dot" aria-hidden="true" />
-                <span>{statusLabel[receptionStatus]}</span>
-              </span>
+            <span
+              className={`event-status-badge status-${receptionStatus}-light`}
+              aria-live="polite"
+            >
+              <span className="status-dot" aria-hidden="true" />
+              <span>{statusLabel[receptionStatus]}</span>
+            </span>
 
-              <p className="eyebrow" style={{ marginTop: '1.15rem' }}>
-                {t.events.reception.tag}
-              </p>
+            <p className="eyebrow" style={{ marginTop: '1rem' }}>
+              {t.events.reception.tag}
+            </p>
 
-              <h3 id="reception-title" className="event-title-light">
-                {t.events.reception.title}
-              </h3>
+            <h3 id="reception-title" className="event-title-light">
+              {t.events.reception.title}
+            </h3>
 
-              <p
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.2rem, 2.8vw, 1.55rem)',
-                  color: 'var(--ink)',
-                  margin: '0.6rem 0 0',
-                }}
-              >
-                {reception.dayDisplay[lang]}, {reception.dateDisplay[lang]}
-              </p>
+            <p
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.18rem, 2.8vw, 1.48rem)',
+                color: 'var(--ink)',
+                margin: '0.35rem 0 0.25rem',
+              }}
+            >
+              {reception.dayDisplay[lang]}, {reception.dateDisplay[lang]}
+            </p>
+
+            <p
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.42rem, 3.4vw, 1.95rem)',
+                fontWeight: 600,
+                color: 'var(--teal)',
+                margin: '0.2rem 0 1.15rem',
+              }}
+            >
+              {reception.timeDisplay[lang]}
+            </p>
+
+            <div style={{ maxWidth: 210, margin: '0 auto 1.15rem' }}>
+              <KolamDivider color="#C88A6B" />
             </div>
 
-            <div>
-              <p className="event-meta-label-light">{t.events.reception.timingLabel}</p>
-              <p
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.5rem, 3.6vw, 2.1rem)',
-                  fontWeight: 500,
-                  color: 'var(--teal)',
-                  margin: '0 0 1.35rem',
-                }}
-              >
-                {reception.timeDisplay[lang]}
-              </p>
+            <p className="event-meta-label-light">{t.events.reception.venueLabel}</p>
+            <p
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.32rem, 3.2vw, 1.72rem)',
+                fontWeight: 600,
+                color: 'var(--ink)',
+                margin: 0,
+                lineHeight: 1.25,
+              }}
+            >
+              {reception.venueName[lang]}
+            </p>
+            <p style={{ margin: '0.3rem 0 0', color: 'var(--ink-muted)', fontSize: '0.96rem' }}>
+              {reception.addressLines[lang].join(', ')}
+            </p>
 
-              <p className="event-meta-label-light">{t.events.reception.venueLabel}</p>
-              <p
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.35rem, 3.2vw, 1.75rem)',
-                  fontWeight: 600,
-                  color: 'var(--ink)',
-                  margin: 0,
-                  lineHeight: 1.25,
-                }}
+            <div className="event-actions-row">
+              <a
+                href={reception.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
               >
-                {reception.venueName[lang]}
-              </p>
-              <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.98rem' }}>
-                {reception.addressLines[lang].join(', ')}
-              </p>
-
-              <div className="reception-actions-row">
-                <a
-                  href={reception.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <MapPin size={16} aria-hidden="true" />
-                  <span>{t.events.getDirections}</span>
-                </a>
-                <button
-                  type="button"
-                  className="btn-outline"
-                  onClick={() => downloadEventIcs(reception, lang)}
-                >
-                  <CalendarPlus size={16} aria-hidden="true" />
-                  <span>{t.events.addToCalendar}</span>
-                </button>
-              </div>
+                <MapPin size={16} aria-hidden="true" />
+                <span>{t.events.getDirections}</span>
+              </a>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={() => downloadEventIcs(reception, lang)}
+              >
+                <CalendarPlus size={16} aria-hidden="true" />
+                <span>{t.events.addToCalendar}</span>
+              </button>
             </div>
           </motion.div>
         </div>

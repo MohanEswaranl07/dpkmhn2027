@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import { CoupleReveal } from './components/CoupleReveal';
 import { CursorEffects } from './components/CursorEffects';
 import { EnvelopeIntro } from './components/EnvelopeIntro';
@@ -36,6 +36,7 @@ export function App() {
   const [guestName] = useState<string>(() => getGuestNameFromUrl());
   const [introVisible, setIntroVisible] = useState<boolean>(true);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [showScrollMoreCue, setShowScrollMoreCue] = useState<boolean>(true);
   const [activeSection, setActiveSection] = useState<SectionId>('welcome');
 
   const { scrollYProgress } = useScroll();
@@ -45,12 +46,20 @@ export function App() {
     restDelta: 0.001,
   });
 
-  // Track scroll position for back-to-top button
+  // Track scroll position for back-to-top and "scroll for more" mobile cue
   useEffect(() => {
-    const onScroll = () => setShowBackToTop(window.scrollY > 520);
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 420);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setShowScrollMoreCue(window.scrollY < maxScroll - 140);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   // Track active section for minimal desktop progress dots
@@ -134,7 +143,7 @@ export function App() {
           introComplete={!introVisible}
         />
         <CoupleReveal t={t} lang={lang} />
-        <WeddingCountdown nowMs={nowMs} t={t} />
+        <WeddingCountdown nowMs={nowMs} t={t} lang={lang} />
         <EventDetails nowMs={nowMs} t={t} lang={lang} />
         <WeddingFunWheel guestName={guestName} t={t} lang={lang} />
         <PersonalLetter t={t} />
@@ -154,6 +163,26 @@ export function App() {
           onToggleMute={audio.toggleMute}
           t={t}
         />
+      )}
+
+      {/* Subtle pulsing scroll-down indicator so mobile guests always know there is more below */}
+      {!introVisible && showScrollMoreCue && (
+        <button
+          type="button"
+          className="scroll-more-pill"
+          aria-label="Scroll down to view more"
+          onClick={() => {
+            const idx = SECTION_IDS.indexOf(activeSection);
+            const nextId = SECTION_IDS[Math.min(idx + 1, SECTION_IDS.length - 1)];
+            if (nextId && nextId !== activeSection) {
+              document.getElementById(nextId)?.scrollIntoView({ behavior: 'smooth' });
+            } else {
+              window.scrollBy({ top: Math.round(window.innerHeight * 0.72), behavior: 'smooth' });
+            }
+          }}
+        >
+          <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
+        </button>
       )}
 
       {/* Minimal transparent back-to-top button */}

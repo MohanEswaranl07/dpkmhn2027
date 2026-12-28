@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
+import { CalendarPlus, Heart } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
 import type { Translations } from '../locales/en';
+import { downloadEventIcs } from '../utils/calendar';
 import {
   getFebruary2027Calendar,
   getWeddingCountdown,
@@ -13,9 +14,10 @@ import {
 interface WeddingCountdownProps {
   nowMs: number;
   t: Translations;
+  lang: 'en' | 'ta';
 }
 
-export function WeddingCountdown({ nowMs, t }: WeddingCountdownProps) {
+export function WeddingCountdown({ nowMs, t, lang }: WeddingCountdownProps) {
   const countdown = getWeddingCountdown(nowMs);
   const phase = getWeddingPhase(nowMs);
   const weeks = useMemo(() => getFebruary2027Calendar(), []);
@@ -115,6 +117,17 @@ export function WeddingCountdown({ nowMs, t }: WeddingCountdownProps) {
                   {WEDDING_CONFIG.weddingDate.day} · {t.countdown.calendarHighlightLabel}
                 </span>
               </p>
+
+              <div className="calendar-save-wrap">
+                <button
+                  type="button"
+                  className="btn-primary calendar-save-btn"
+                  onClick={() => downloadEventIcs(WEDDING_CONFIG.events.ceremony, lang)}
+                >
+                  <CalendarPlus size={16} aria-hidden="true" />
+                  <span>{t.reveal.saveTheDate}</span>
+                </button>
+              </div>
             </div>
           </motion.div>
         </div>

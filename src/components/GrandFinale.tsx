@@ -2,9 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUp,
-  Check,
   Download,
-  Link2,
   Phone,
   RotateCcw,
   Share2,
@@ -15,7 +13,6 @@ import { downloadInvitationCard } from '../utils/invitationCard';
 import {
   buildPersonalizedUrl,
   buildWhatsAppShareUrl,
-  copyToClipboard,
   getBaseInvitationUrl,
 } from '../utils/url';
 import { KolamDivider, MonogramCrest } from './artwork/WeddingArtwork';
@@ -53,7 +50,6 @@ export function GrandFinale({
   lang,
   onReplayIntro,
 }: GrandFinaleProps) {
-  const [copiedMode, setCopiedMode] = useState<'none' | 'current' | 'general'>('none');
   const [downloading, setDownloading] = useState(false);
 
   const generalUrl = getBaseInvitationUrl();
@@ -63,22 +59,9 @@ export function GrandFinale({
     : t.finale.shareMessageGeneral;
 
   const whatsappCurrentHref = buildWhatsAppShareUrl(shareMessage, currentShareUrl);
-  const whatsappGeneralHref = buildWhatsAppShareUrl(
-    t.finale.shareMessageGeneral,
-    generalUrl,
-  );
 
   const canNativeShare =
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-
-  const handleCopy = async (mode: 'current' | 'general') => {
-    const url = mode === 'general' ? generalUrl : currentShareUrl;
-    const ok = await copyToClipboard(url);
-    if (ok) {
-      setCopiedMode(mode);
-      window.setTimeout(() => setCopiedMode('none'), 2600);
-    }
-  };
 
   const handleNativeShare = async () => {
     if (!canNativeShare) return;
@@ -109,7 +92,7 @@ export function GrandFinale({
   return (
     <footer
       id="finale"
-      className="finale-section teal-silk"
+      className="finale-section"
       aria-label={t.nav.sections.finale}
     >
       <ParticleCanvas mode="fireworks" active />
@@ -123,9 +106,9 @@ export function GrandFinale({
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          <MonogramCrest size={126} variant="gold" />
+          <MonogramCrest size={118} variant="gold" />
 
-          <p className="eyebrow" style={{ color: 'var(--rosegold-light)', marginTop: '1.35rem' }}>
+          <p className="eyebrow" style={{ color: 'var(--rosegold-light)', marginTop: '1.25rem' }}>
             {t.finale.eyebrow}
           </p>
 
@@ -133,16 +116,15 @@ export function GrandFinale({
           <p className="finale-line-secondary">{t.finale.line2}</p>
           <p className="finale-line-see-you">{t.finale.line3}</p>
 
-          <div style={{ maxWidth: 230, margin: '0 auto 1.4rem' }}>
+          <div style={{ maxWidth: 230, margin: '0 auto 1.25rem' }}>
             <KolamDivider color="#E9BEA3" />
           </div>
 
-          <p className="finale-names">
+          <p className="finale-names" style={{ marginBottom: '2rem' }}>
             {lang === 'ta'
               ? `${WEDDING_CONFIG.couple.groomTamil} & ${WEDDING_CONFIG.couple.brideTamil}`
               : `${WEDDING_CONFIG.couple.groomFirst} & ${WEDDING_CONFIG.couple.brideFirst}`}
           </p>
-          <p className="finale-date">{WEDDING_CONFIG.weddingDate.shortNumeric}</p>
 
           <div className="finale-share-rule">{t.finale.shareDivider}</div>
 
@@ -157,20 +139,6 @@ export function GrandFinale({
             >
               <WhatsAppOutlineIcon size={22} />
             </a>
-
-            <button
-              type="button"
-              className="finale-icon-link finale-share-icon"
-              onClick={() => handleCopy('current')}
-              aria-label={copiedMode === 'current' ? t.finale.copied : t.finale.copyLink}
-              title={copiedMode === 'current' ? t.finale.copied : t.finale.copyLink}
-            >
-              {copiedMode === 'current' ? (
-                <Check size={22} strokeWidth={1.9} aria-hidden="true" />
-              ) : (
-                <Link2 size={22} strokeWidth={1.75} aria-hidden="true" />
-              )}
-            </button>
 
             {canNativeShare && (
               <button
@@ -195,47 +163,6 @@ export function GrandFinale({
               <Download size={22} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
-
-          {copiedMode === 'current' && (
-            <p className="finale-copied-feedback" role="status">
-              {t.finale.copied}
-            </p>
-          )}
-
-          {guestName && (
-            <div style={{ marginTop: '1rem' }}>
-              <p className="finale-personal-note">
-                {t.finale.personalShareNote.replace('{name}', guestName)}
-              </p>
-              <div className="finale-secondary-links" style={{ marginTop: '0.6rem' }}>
-                <a
-                  href={whatsappGeneralHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="finale-text-link"
-                >
-                  <WhatsAppOutlineIcon size={14} />
-                  <span>{t.finale.shareGeneralWhatsApp}</span>
-                </a>
-                <button
-                  type="button"
-                  className="finale-text-link"
-                  onClick={() => handleCopy('general')}
-                >
-                  {copiedMode === 'general' ? (
-                    <Check size={14} strokeWidth={1.9} aria-hidden="true" />
-                  ) : (
-                    <Link2 size={14} strokeWidth={1.8} aria-hidden="true" />
-                  )}
-                  <span>
-                    {copiedMode === 'general'
-                      ? t.finale.copied
-                      : t.finale.copyGeneralLink}
-                  </span>
-                </button>
-              </div>
-            </div>
-          )}
 
           <div className="finale-contact-block">
             <div className="finale-share-rule finale-contact-rule">
