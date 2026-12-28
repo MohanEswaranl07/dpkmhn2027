@@ -26,15 +26,7 @@ function toKolkataLocalIcs(isoString: string): string {
   return `${match[1]}${match[2]}${match[3]}T${match[4]}${match[5]}${match[6]}`;
 }
 
-/**
- * Generates an RFC 5545 compliant .ics calendar invitation with explicit
- * Asia/Kolkata VTIMEZONE definition for broad Apple/Google/Outlook support.
- */
-export function buildEventIcsContent(
-  event: WeddingEventConfig,
-  lang: 'en' | 'ta',
-): string {
-  const dtStamp = toUtcIcsTimestamp(new Date().toISOString());
+function buildVEventBlock(event: WeddingEventConfig, lang: 'en' | 'ta', dtStamp: string): string[] {
   const dtStartLocal = toKolkataLocalIcs(event.startISO);
   const dtEndLocal = toKolkataLocalIcs(event.endISO);
   const summary = escapeIcsText(event.calendarTitle[lang]);
@@ -42,23 +34,9 @@ export function buildEventIcsContent(
     `${event.calendarDescription[lang]}\n\nGoogle Maps: ${event.mapsUrl}`,
   );
   const location = escapeIcsText(event.fullAddress);
-  const uid = `mohan-deepika-${event.id}-20270218@wedding.local`;
+  const uid = `mohan-deepika-${event.id}-20270218@dpkmhn2027.in`;
 
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Mohan & Deepika//Wedding Invitation//EN',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'BEGIN:VTIMEZONE',
-    'TZID:Asia/Kolkata',
-    'BEGIN:STANDARD',
-    'DTSTART:19700101T000000',
-    'TZOFFSETFROM:+0530',
-    'TZOFFSETTO:+0530',
-    'TZNAME:IST',
-    'END:STANDARD',
-    'END:VTIMEZONE',
+  return [
     'BEGIN:VEVENT',
     `UID:${uid}`,
     `DTSTAMP:${dtStamp}`,
@@ -75,21 +53,76 @@ export function buildEventIcsContent(
     `DESCRIPTION:${summary}`,
     'END:VALARM',
     'END:VEVENT',
-    'END:VCALENDAR',
   ];
-
-  return lines.join('\r\n');
 }
 
-export function downloadEventIcs(event: WeddingEventConfig, lang: 'en' | 'ta'): void {
-  const content = buildEventIcsContent(event, lang);
+function wrapCalendar(vEventLines: string[]): string {
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Mohan & Deepika//Wedding Invitation//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE',
+    'TZID:Asia/Kolkata',
+    'BEGIN:STANDARD',
+    'DTSTART:19700101T000000',
+    'TZOFFSETFROM:+0530',
+    'TZOFFSETTO:+0530',
+    'TZNAME:IST',
+    'END:STANDARD',
+    'END:VTIMEZONE',
+    ...vEventLines,
+    'END:VCALENDAR',
+  ].join('\r\n');
+}
+
+function triggerIcsDownload(content: string, filename: string): void {
   const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `mohan-deepika-${event.id}-2027.ics`;
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Generates an RFC 5545 compliant .ics calendar invitation for a single event
+ * with explicit Asia/Kolkata VTIMEZONE definition for broad Apple/Google/Outlook support.
+ */
+export function buildEventIcsContent(
+  event: WeddingEventConfig,
+  lang: 'en' | 'ta',
+): string {
+  const dtStamp = toUtcIcsTimestamp(new Date().toISOString());
+  return wrapCalendar(buildVEventBlock(event, lang, dtStamp));
+}
+
+/**
+ * Generates a single RFC 5545 .ics file containing BOTH Wedding Ceremony
+ * and Wedding Reception events.
+ */
+export function buildMultipleEventsIcsContent(
+  events: WeddingEventConfig[],
+  lang: 'en' | 'ta',
+): string {
+  const dtStamp = toUtcIcsTimestamp(new Date().toISOString());
+  const blocks = events.flatMap((event) => buildVEventBlock(event, lang, dtStamp));
+  return wrapCalendar(blocks);
+}
+
+export function downloadEventIcs(event: WeddingEventConfig, lang: 'en' | 'ta'): void {
+  const content = buildEventIcsContent(event, lang);
+  triggerIcsDownload(content, `mohan-deepika-${event.id}-2027.ics`);
+}
+
+export function downloadMultipleEventsIcs(
+  events: WeddingEventConfig[],
+  lang: 'en' | 'ta',
+): void {
+  const content = buildMultipleEventsIcsContent(events, lang);
+  triggerIcsDownload(content, 'mohan-deepika-wedding-and-reception-2027.ics');
 }

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { CalendarPlus, Heart } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/wedding';
 import type { Translations } from '../locales/en';
-import { downloadEventIcs } from '../utils/calendar';
+import { downloadMultipleEventsIcs } from '../utils/calendar';
 import {
   getFebruary2027Calendar,
   getWeddingCountdown,
@@ -122,7 +122,12 @@ export function WeddingCountdown({ nowMs, t, lang }: WeddingCountdownProps) {
                 <button
                   type="button"
                   className="btn-primary calendar-save-btn"
-                  onClick={() => downloadEventIcs(WEDDING_CONFIG.events.ceremony, lang)}
+                  onClick={() =>
+                    downloadMultipleEventsIcs(
+                      [WEDDING_CONFIG.events.ceremony, WEDDING_CONFIG.events.reception],
+                      lang,
+                    )
+                  }
                 >
                   <CalendarPlus size={16} aria-hidden="true" />
                   <span>{t.reveal.saveTheDate}</span>

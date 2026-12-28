@@ -19,7 +19,6 @@ import {
 import { WEDDING_CONFIG } from '../config/wedding';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import type { Translations } from '../locales/en';
-import { KolamDivider } from './artwork/WeddingArtwork';
 import { ParticleCanvas } from './ParticleCanvas';
 
 interface WeddingFunWheelProps {
@@ -368,15 +367,9 @@ export function WeddingFunWheel({ guestName, t, lang }: WeddingFunWheelProps) {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div style={{ maxWidth: 190, margin: '0 auto 0.9rem' }}>
-                    <KolamDivider color="#C88A6B" />
-                  </div>
-
                   <div className="wheel-result-category">
-                    <CategoryIcon id={result.category.id} size={16} />
-                    <span>
-                      {t.wheel.resultLabel} · {result.category.fullTitle[lang]}
-                    </span>
+                    <CategoryIcon id={result.category.id} size={15} />
+                    <span>{result.category.fullTitle[lang]}</span>
                   </div>
 
                   {guestName && (

@@ -2089,7 +2089,7 @@ html[data-lang='ta'] .wheel-subtitle {
 }
 
 .wheel-result-slot {
-  min-height: 145px;
+  min-height: 158px;
   margin-top: 2rem;
   display: flex;
   align-items: flex-start;
@@ -2097,51 +2097,57 @@ html[data-lang='ta'] .wheel-subtitle {
 }
 
 .wheel-result-inline {
+  position: relative;
   width: 100%;
-  max-width: 480px;
-  padding: 0 0.5rem;
+  max-width: 440px;
+  padding: 1.15rem 1.3rem 1.25rem;
   text-align: center;
+  border-radius: 14px;
+  background: #fffdfa;
+  border: 1.5px solid #c89b54;
+  box-shadow: 0 10px 26px rgba(14, 77, 82, 0.09);
 }
 
 .wheel-result-category {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.42rem;
-  font-size: 0.76rem;
-  font-weight: 600;
+  gap: 0.4rem;
+  color: var(--rosegold-deep);
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--rosegold-deep);
   margin: 0 0 0.45rem;
+  white-space: nowrap;
 }
 
 html[data-lang='ta'] .wheel-result-category {
   letter-spacing: 0.03em;
   text-transform: none;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .wheel-result-guest {
-  font-size: 0.84rem;
-  color: var(--emerald);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
   font-weight: 500;
   margin: 0 0 0.35rem;
 }
 
 .wheel-result-message {
   font-family: var(--font-serif);
-  font-size: clamp(1.38rem, 3.5vw, 1.82rem);
-  font-weight: 600;
-  line-height: 1.38;
-  color: var(--teal);
+  font-size: clamp(1.38rem, 3.6vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.34;
+  color: #09363a;
   margin: 0 auto;
   word-break: break-word;
 }
 
 html[data-lang='ta'] .wheel-result-message {
-  font-size: clamp(1.08rem, 2.8vw, 1.32rem);
-  line-height: 1.62;
+  font-size: clamp(1.12rem, 2.9vw, 1.38rem);
+  line-height: 1.6;
 }
 
 .wheel-result-icons {
